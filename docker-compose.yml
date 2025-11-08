@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  tcp-controller:
+    build: .
+    container_name: tcp-controller
+    ports:
+      - "8501:8501"  # Streamlit web interface
+      - "65433:65433"  # TCP server for vehicle connections
+    restart: unless-stopped
+    networks:
+      - tcp-network
+
+networks:
+  tcp-network:
+    driver: bridgedo
